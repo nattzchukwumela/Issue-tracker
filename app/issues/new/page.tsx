@@ -11,6 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import createIssueSchema from "@/app/validationSchema";
 import { z } from "zod";
 import ErrorMessage from "@/app/component/errorMessage";
+import Spinner from "@/app/component/Spinner";
 
 type IssueForm = z.infer<typeof createIssueSchema>;
 
@@ -34,8 +35,11 @@ const NewIssuePage = () => {
     resolver: zodResolver(createIssueSchema),
   });
   const [err, setErr] = useState("");
+  const [spinner, setSpinner] = useState(false);
+
   const onSubmit = async (data: IssueForm) => {
     try {
+      setSpinner(true);
       await axios.post("/api/issues", {
         title: data.title,
         description:
@@ -44,6 +48,7 @@ const NewIssuePage = () => {
       router.push("/issues");
     } catch (error) {
       setErr(`Failed to submit issue: ${error}`);
+      setSpinner(false);
     }
   };
 
@@ -65,7 +70,10 @@ const NewIssuePage = () => {
           )}
         />
         <ErrorMessage>{errors.description?.message}</ErrorMessage>
-        <Button type="submit">Submit New Issue</Button>
+        <Button type="submit" disabled={spinner}>
+          Submit New Issue
+          {spinner && <Spinner />}
+        </Button>
       </form>
     </div>
   );
