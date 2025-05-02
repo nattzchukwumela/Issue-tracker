@@ -1,5 +1,5 @@
 {
-  "name": "prisma-client-d6d74acaf0610fd1387e56e3064979eb856a08524cbd8086f501cd1c86c6dd71",
+  "name": "prisma-client-0e9357f34cb5ac882b6b5d86524f1c4c942eb0b5ae6b07d13858f57baf380aca",
   "main": "index.js",
   "types": "index.d.ts",
   "browser": "index-browser.js",
@@ -135,6 +135,6 @@
     },
     "./*": "./*"
   },
-  "version": "6.6.0",
+  "version": "6.7.0",
   "sideEffects": false
 }
