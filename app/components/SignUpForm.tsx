@@ -55,17 +55,29 @@ const SignUpForm = () => {
     setIsLoading(true);
 
     try {
-      // Here you would connect to your authentication API
-      // For now, we'll just simulate a successful signup
-      console.log("Sign up data:", formData);
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
 
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to sign up");
+      }
 
       // Redirect to signin page after successful signup
-      router.push("/auth/signin");
-    } catch (error) {
-      setErrors({ general: "Failed to sign up. Please try again." });
+      router.push("/auth/signin?registered=true");
+    } catch (error: any) {
+      setErrors({
+        general: error.message || "Failed to sign up. Please try again.",
+      });
     } finally {
       setIsLoading(false);
     }

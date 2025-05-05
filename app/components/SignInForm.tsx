@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 const SignInForm = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -16,6 +17,15 @@ const SignInForm = () => {
     general?: string;
   }>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Check if user just registered
+    const registered = searchParams.get("registered");
+    if (registered === "true") {
+      setSuccessMessage("Account created successfully! Please sign in.");
+    }
+  }, [searchParams]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -43,19 +53,34 @@ const SignInForm = () => {
     if (!validateForm()) return;
 
     setIsLoading(true);
+    setSuccessMessage(null);
 
     try {
-      // Here you would connect to your authentication API
-      // For now, we'll just simulate a successful sign in
-      console.log("Sign in data:", formData);
+      const response = await fetch("/api/auth/signin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
 
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Invalid email or password");
+      }
 
       // Redirect to dashboard or home page after successful login
       router.push("/dashboard");
-    } catch (error) {
-      setErrors({ general: "Invalid email or password" });
+      // Refresh to update auth state
+      router.refresh();
+    } catch (error: any) {
+      setErrors({
+        general: error.message || "Invalid email or password",
+      });
     } finally {
       setIsLoading(false);
     }
@@ -63,6 +88,12 @@ const SignInForm = () => {
 
   return (
     <form className="space-y-6" onSubmit={handleSubmit}>
+      {successMessage && (
+        <div className="bg-green-50 p-4 rounded-md">
+          <p className="text-sm text-green-700">{successMessage}</p>
+        </div>
+      )}
+
       {errors.general && (
         <div className="bg-red-50 p-4 rounded-md">
           <p className="text-sm text-red-700">{errors.general}</p>
