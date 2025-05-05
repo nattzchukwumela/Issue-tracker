@@ -11,3 +11,5 @@ const schema = z.object({
     .regex(/A-Z/, "Must include uppercase letter")
     .regex(/a-z/, "Must include lowercase letter"),
 });
+
+export { schema };
