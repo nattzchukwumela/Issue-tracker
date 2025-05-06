@@ -21,7 +21,7 @@ const SignUpForm = async () => {
           <input
             id="name"
             name="name"
-            type="name"
+            type="text"
             autoComplete="name"
             required
             className={`appearance-none block w-full px-3 py-2 border
@@ -112,7 +112,7 @@ const SignUpForm = async () => {
       <div>
         <button
           type="submit"
-          className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-400"
+          className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-400 cursor-pointer"
         >
           Sign up
         </button>

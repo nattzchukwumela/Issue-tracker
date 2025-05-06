@@ -20,7 +20,7 @@ const signUp = async (formData: FormData) => {
   });
 
   // ✅ Redirect here
-  redirect("/sign-in");
+  redirect("/signin");
 };
 
 export { signUp };
