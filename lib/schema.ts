@@ -6,7 +6,12 @@ const schema = z.object({
   password: z.string().min(1),
 });
 
-export { schema };
+const signInSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1),
+});
+
+export { schema, signInSchema };
 
 // .regex(/[0-9]/, "Must include a number")
 // .regex(/[^A-Za-z0-9]/, "Must include a special character")

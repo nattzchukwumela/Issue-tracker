@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { signIn } from "@/lib/auth";
+import { auth, signIn } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { executeAction } from "@/lib/execAction";
 
 const SignInForm = async () => {
+  const session = await auth();
+  if (session) redirect("/");
   return (
     <form
       className="space-y-6"
@@ -12,6 +14,7 @@ const SignInForm = async () => {
         await executeAction({
           actionFn: async () => {
             await signIn("credentials", formData);
+            redirect("/");
           },
         });
       }}

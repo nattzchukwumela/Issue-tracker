@@ -3,7 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import GitHub from "next-auth/providers/github";
 import db from "../prisma/client";
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import { schema } from "./schema";
+import { signInSchema } from "./schema";
 import { v4 as uuid } from "uuid";
 import { encode as defaultEncode } from "next-auth/jwt";
 
@@ -18,7 +18,7 @@ export const { auth, handlers, signIn } = NextAuth({
         password: {},
       },
       authorize: async (credentials) => {
-        const validateCredentials = schema.parse(credentials);
+        const validateCredentials = signInSchema.parse(credentials);
         const user = await db.user.findFirst({
           where: {
             email: validateCredentials.email,

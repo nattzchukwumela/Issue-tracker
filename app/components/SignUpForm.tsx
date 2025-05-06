@@ -1,8 +1,12 @@
 import { signUp } from "@/lib/action";
+import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 const SignUpForm = async () => {
+  const session = await auth();
+  if (session) redirect("/");
+
   return (
     <form className="space-y-6" action={signUp}>
       {/* {errors.general && (
