@@ -1,12 +1,9 @@
 import Link from "next/link";
-import { auth, signIn } from "@/lib/auth";
+import { signIn } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { executeAction } from "@/lib/execAction";
 
 const SignInForm = async () => {
-  const session = await auth();
-  if (session) redirect("/dashboard");
-
   return (
     <form
       className="space-y-6"

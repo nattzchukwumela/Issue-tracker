@@ -1,12 +1,8 @@
 import { signUp } from "@/lib/action";
-import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 const SignUpForm = async () => {
-  const session = await auth();
-  if (session) redirect("/dashboard");
-
   return (
     <form className="space-y-6" action={signUp}>
       {/* {errors.general && (
@@ -14,6 +10,30 @@ const SignUpForm = async () => {
           <p className="text-sm text-red-700">{errors.general}</p>
         </div>
       )} */}
+      <div>
+        <label
+          htmlFor="name"
+          className="block text-sm font-medium text-gray-700"
+        >
+          Name
+        </label>
+        <div className="mt-1">
+          <input
+            id="name"
+            name="name"
+            type="name"
+            autoComplete="name"
+            required
+            className={`appearance-none block w-full px-3 py-2 border
+          rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm`}
+          />
+
+          {/* ${ errors.email ? "border-red-300" : "border-gray-300"  } */}
+          {/* {errors.email && (
+            <p className="mt-2 text-sm text-red-600">{errors.email}</p>
+          )} */}
+        </div>
+      </div>
 
       <div>
         <label
