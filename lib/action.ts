@@ -9,7 +9,7 @@ const signUp = async (formData: FormData) => {
   const password = formData.get("password");
 
   const validatedData = schema.parse({ email, password });
-
+  console.log(validatedData, "action");
   await db.user.create({
     data: {
       email: validatedData.email.toLocaleLowerCase(),
@@ -18,7 +18,7 @@ const signUp = async (formData: FormData) => {
   });
 
   // ✅ Redirect here
-  redirect("/sign-in");
+  redirect("/signin");
 };
 
 export { signUp };

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 const SignUpForm = async () => {
   const session = await auth();
-  if (session) redirect("/dashboard");
+  if (session) redirect("/issues");
 
   return (
     <form className="space-y-6" action={signUp}>
@@ -92,7 +92,7 @@ const SignUpForm = async () => {
       <div>
         <button
           type="submit"
-          className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-400"
+          className="group relative flex w-full justify-center rounded-md border border-transparent bg-blue-600 py-2 px-4 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-400 cursor-pointer"
         >
           Sign up
         </button>
@@ -102,7 +102,7 @@ const SignUpForm = async () => {
         <p className="mt-2">
           Already have an account?{" "}
           <Link
-            href="/auth/signin"
+            href="/signin"
             className="font-medium text-blue-600 hover:text-blue-500"
           >
             Sign in
