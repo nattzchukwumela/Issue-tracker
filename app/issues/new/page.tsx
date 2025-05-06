@@ -42,7 +42,7 @@ const NewIssuePage = () => {
         description:
           data.description.trim() === "" ? undefined : data.description,
       });
-      router.push("/issues");
+      router.push("/");
     } catch (error) {
       setErr(`Failed to submit issue: ${error}`);
       setSpinner(false);

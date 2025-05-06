@@ -1413,6 +1413,7 @@ export namespace Prisma {
   export type IssueMinAggregateOutputType = {
     id: number | null
     title: string | null
+    owner: string | null
     description: string | null
     status: $Enums.Status | null
     createdAt: Date | null
@@ -1422,6 +1423,7 @@ export namespace Prisma {
   export type IssueMaxAggregateOutputType = {
     id: number | null
     title: string | null
+    owner: string | null
     description: string | null
     status: $Enums.Status | null
     createdAt: Date | null
@@ -1431,6 +1433,7 @@ export namespace Prisma {
   export type IssueCountAggregateOutputType = {
     id: number
     title: number
+    owner: number
     description: number
     status: number
     createdAt: number
@@ -1450,6 +1453,7 @@ export namespace Prisma {
   export type IssueMinAggregateInputType = {
     id?: true
     title?: true
+    owner?: true
     description?: true
     status?: true
     createdAt?: true
@@ -1459,6 +1463,7 @@ export namespace Prisma {
   export type IssueMaxAggregateInputType = {
     id?: true
     title?: true
+    owner?: true
     description?: true
     status?: true
     createdAt?: true
@@ -1468,6 +1473,7 @@ export namespace Prisma {
   export type IssueCountAggregateInputType = {
     id?: true
     title?: true
+    owner?: true
     description?: true
     status?: true
     createdAt?: true
@@ -1564,6 +1570,7 @@ export namespace Prisma {
   export type IssueGroupByOutputType = {
     id: number
     title: string
+    owner: string
     description: string | null
     status: $Enums.Status
     createdAt: Date
@@ -1592,6 +1599,7 @@ export namespace Prisma {
   export type IssueSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    owner?: boolean
     description?: boolean
     status?: boolean
     createdAt?: boolean
@@ -1601,6 +1609,7 @@ export namespace Prisma {
   export type IssueSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    owner?: boolean
     description?: boolean
     status?: boolean
     createdAt?: boolean
@@ -1610,6 +1619,7 @@ export namespace Prisma {
   export type IssueSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    owner?: boolean
     description?: boolean
     status?: boolean
     createdAt?: boolean
@@ -1619,13 +1629,14 @@ export namespace Prisma {
   export type IssueSelectScalar = {
     id?: boolean
     title?: boolean
+    owner?: boolean
     description?: boolean
     status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type IssueOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["issue"]>
+  export type IssueOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "owner" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["issue"]>
 
   export type $IssuePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Issue"
@@ -1633,6 +1644,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       title: string
+      owner: string
       description: string | null
       status: $Enums.Status
       createdAt: Date
@@ -2062,6 +2074,7 @@ export namespace Prisma {
   interface IssueFieldRefs {
     readonly id: FieldRef<"Issue", 'Int'>
     readonly title: FieldRef<"Issue", 'String'>
+    readonly owner: FieldRef<"Issue", 'String'>
     readonly description: FieldRef<"Issue", 'String'>
     readonly status: FieldRef<"Issue", 'Status'>
     readonly createdAt: FieldRef<"Issue", 'DateTime'>
@@ -7994,6 +8007,7 @@ export namespace Prisma {
   export const IssueScalarFieldEnum: {
     id: 'id',
     title: 'title',
+    owner: 'owner',
     description: 'description',
     status: 'status',
     createdAt: 'createdAt',
@@ -8187,6 +8201,7 @@ export namespace Prisma {
     NOT?: IssueWhereInput | IssueWhereInput[]
     id?: IntFilter<"Issue"> | number
     title?: StringFilter<"Issue"> | string
+    owner?: StringFilter<"Issue"> | string
     description?: StringNullableFilter<"Issue"> | string | null
     status?: EnumStatusFilter<"Issue"> | $Enums.Status
     createdAt?: DateTimeFilter<"Issue"> | Date | string
@@ -8196,6 +8211,7 @@ export namespace Prisma {
   export type IssueOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
+    owner?: SortOrder
     description?: SortOrderInput | SortOrder
     status?: SortOrder
     createdAt?: SortOrder
@@ -8208,6 +8224,7 @@ export namespace Prisma {
     OR?: IssueWhereInput[]
     NOT?: IssueWhereInput | IssueWhereInput[]
     title?: StringFilter<"Issue"> | string
+    owner?: StringFilter<"Issue"> | string
     description?: StringNullableFilter<"Issue"> | string | null
     status?: EnumStatusFilter<"Issue"> | $Enums.Status
     createdAt?: DateTimeFilter<"Issue"> | Date | string
@@ -8217,6 +8234,7 @@ export namespace Prisma {
   export type IssueOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
+    owner?: SortOrder
     description?: SortOrderInput | SortOrder
     status?: SortOrder
     createdAt?: SortOrder
@@ -8234,6 +8252,7 @@ export namespace Prisma {
     NOT?: IssueScalarWhereWithAggregatesInput | IssueScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Issue"> | number
     title?: StringWithAggregatesFilter<"Issue"> | string
+    owner?: StringWithAggregatesFilter<"Issue"> | string
     description?: StringNullableWithAggregatesFilter<"Issue"> | string | null
     status?: EnumStatusWithAggregatesFilter<"Issue"> | $Enums.Status
     createdAt?: DateTimeWithAggregatesFilter<"Issue"> | Date | string
@@ -8597,6 +8616,7 @@ export namespace Prisma {
 
   export type IssueCreateInput = {
     title: string
+    owner: string
     description?: string | null
     status?: $Enums.Status
     createdAt?: Date | string
@@ -8606,6 +8626,7 @@ export namespace Prisma {
   export type IssueUncheckedCreateInput = {
     id?: number
     title: string
+    owner: string
     description?: string | null
     status?: $Enums.Status
     createdAt?: Date | string
@@ -8614,6 +8635,7 @@ export namespace Prisma {
 
   export type IssueUpdateInput = {
     title?: StringFieldUpdateOperationsInput | string
+    owner?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8623,6 +8645,7 @@ export namespace Prisma {
   export type IssueUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
+    owner?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8632,6 +8655,7 @@ export namespace Prisma {
   export type IssueCreateManyInput = {
     id?: number
     title: string
+    owner: string
     description?: string | null
     status?: $Enums.Status
     createdAt?: Date | string
@@ -8640,6 +8664,7 @@ export namespace Prisma {
 
   export type IssueUpdateManyMutationInput = {
     title?: StringFieldUpdateOperationsInput | string
+    owner?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8649,6 +8674,7 @@ export namespace Prisma {
   export type IssueUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
+    owner?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9109,6 +9135,7 @@ export namespace Prisma {
   export type IssueCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    owner?: SortOrder
     description?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
@@ -9122,6 +9149,7 @@ export namespace Prisma {
   export type IssueMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    owner?: SortOrder
     description?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
@@ -9131,6 +9159,7 @@ export namespace Prisma {
   export type IssueMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    owner?: SortOrder
     description?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder

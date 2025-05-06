@@ -17,6 +17,7 @@ datasource db {
 model Issue {
   id          Int      @id @default(autoincrement())
   title       String
+  owner       String
   description String?  @db.Text
   status      Status   @default(Open)
   createdAt   DateTime @default(now())

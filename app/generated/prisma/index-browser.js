@@ -123,6 +123,7 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 exports.Prisma.IssueScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  owner: 'owner',
   description: 'description',
   status: 'status',
   createdAt: 'createdAt',

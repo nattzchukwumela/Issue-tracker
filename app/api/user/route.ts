@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   const user = await auth();
-  console.log(user);
   if (!user) {
     return NextResponse.json("unauthenticated", { status: 401 });
   }
