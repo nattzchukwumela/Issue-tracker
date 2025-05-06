@@ -1,4 +1,5 @@
 "use client";
+import { capitalizeWords } from "@/util/capitalize";
 import useSWR from "swr";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
@@ -13,7 +14,11 @@ function UserProfile() {
     return <span className="text-gray-500">Not logged in</span>;
   }
 
-  return <span className="ml-auto font-medium">Hello, {user?.user?.name}</span>;
+  return (
+    <span className="ml-auto font-medium">
+      Hello, {capitalizeWords(user?.user?.name)}
+    </span>
+  );
 }
 
 export default UserProfile;
