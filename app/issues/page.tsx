@@ -1,13 +1,8 @@
-import { auth } from "@/lib/auth";
 import { Button } from "@radix-ui/themes";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import React from "react";
 
-const IssuesPage = async () => {
-  const session = await auth();
-  if (!session) redirect("/signin");
-
+const IssuesPage = () => {
   return (
     <>
       <Button>
