@@ -13,6 +13,7 @@ import { z } from "zod";
 import ErrorMessage from "@/app/components/errorMessage";
 import Spinner from "@/app/components/Spinner";
 import { auth } from "@/lib/auth";
+import Navbar from "@/app/components/Navbar";
 
 type IssueForm = z.infer<typeof createIssueSchema>;
 
@@ -49,29 +50,32 @@ const NewIssuePage = () => {
   };
 
   return (
-    <div className="max-w-xl p-5 border mx-auto border-blue-800 rounded-md">
-      {err && (
-        <Callout.Root color="red" className="mb-4">
-          <Callout.Text>{err}</Callout.Text>
-        </Callout.Root>
-      )}
-      <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
-        <TextField.Root placeholder="Title" {...register("title")} />
-        <ErrorMessage>{errors.title?.message}</ErrorMessage>
-        <Controller
-          name="description"
-          control={control}
-          render={({ field }) => (
-            <SimpleMdeReact placeholder="Description" {...field} />
-          )}
-        />
-        <ErrorMessage>{errors.description?.message}</ErrorMessage>
-        <Button type="submit" disabled={spinner}>
-          Submit New Issue
-          {spinner && <Spinner />}
-        </Button>
-      </form>
-    </div>
+    <>
+      <Navbar />
+      <div className="max-w-xl p-5 border mx-auto border-blue-800 rounded-md">
+        {err && (
+          <Callout.Root color="red" className="mb-4">
+            <Callout.Text>{err}</Callout.Text>
+          </Callout.Root>
+        )}
+        <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
+          <TextField.Root placeholder="Title" {...register("title")} />
+          <ErrorMessage>{errors.title?.message}</ErrorMessage>
+          <Controller
+            name="description"
+            control={control}
+            render={({ field }) => (
+              <SimpleMdeReact placeholder="Description" {...field} />
+            )}
+          />
+          <ErrorMessage>{errors.description?.message}</ErrorMessage>
+          <Button type="submit" disabled={spinner}>
+            Submit New Issue
+            {spinner && <Spinner />}
+          </Button>
+        </form>
+      </div>
+    </>
   );
 };
 
