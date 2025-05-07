@@ -56,7 +56,7 @@ const IssuesPage = () => {
           <Flex direction="column" gap="3">
             {issues.map((issue: any) => (
               <Link
-                href={`/view/${issue.id}`}
+                href={`/issues/view/${issue.id}`}
                 key={issue.id}
                 style={{ textDecoration: "none" }}
               >
