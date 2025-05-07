@@ -5,8 +5,7 @@ import type { NextRequest } from "next/server";
 // Define the paths that require authentication
 const protectedRoutes = [
   "/",
-  "/issues/new",
-  "/issues",
+  "/issues/:path*",
   // Add other protected routes here
 ];
 
