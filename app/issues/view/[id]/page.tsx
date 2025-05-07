@@ -1,6 +1,8 @@
 import Navbar from "@/app/components/Navbar";
 import prisma from "@/prisma/client";
 import React from "react";
+import DOMPurify from "isomorphic-dompurify";
+
 import {
   Box,
   Container,
@@ -17,6 +19,7 @@ import {
 } from "@radix-ui/themes";
 import { ArrowLeftIcon, CalendarIcon, ClockIcon, TagIcon } from "lucide-react";
 import Link from "next/link";
+import { marked } from "marked";
 
 type Props = {
   params: {
@@ -31,6 +34,14 @@ const ViewNote = async ({ params }: Props) => {
       id: id,
     },
   });
+
+  function html() {
+    if (!issue || !issue.description) {
+      return "something went wrong";
+    } else {
+      return marked(issue.description);
+    }
+  }
 
   if (!issue) {
     return (
@@ -154,9 +165,11 @@ const ViewNote = async ({ params }: Props) => {
             >
               <Box py="2">
                 {issue.description ? (
-                  <Text as="p" size="3" style={{ whiteSpace: "pre-wrap" }}>
-                    {issue.description}
-                  </Text>
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(marked(issue.description)),
+                    }}
+                  />
                 ) : (
                   <Text
                     as="p"
