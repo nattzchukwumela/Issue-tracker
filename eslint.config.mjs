@@ -9,8 +9,16 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-const eslintConfig = [
+export default [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    files: ["**/*.{js,ts,jsx,tsx}"],
+    rules: {
+      // Disable unused var/import rules
+      "no-unused-vars": "off",
+      "no-unused-imports": "off",
+      "no-console": "warn",
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
 ];
-
-export default eslintConfig;

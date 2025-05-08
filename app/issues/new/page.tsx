@@ -1,18 +1,17 @@
 "use client";
 
-import { Button, Callout, Text, TextField } from "@radix-ui/themes";
+import { Button, Callout, TextField } from "@radix-ui/themes";
 import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
 import dynamic from "next/dynamic";
 import "easymde/dist/easymde.min.css";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import createIssueSchema from "@/app/validationSchema";
 import { z } from "zod";
 import ErrorMessage from "@/app/components/errorMessage";
 import Spinner from "@/app/components/Spinner";
-import { auth } from "@/lib/auth";
 import Navbar from "@/app/components/Navbar";
 
 type IssueForm = z.infer<typeof createIssueSchema>;

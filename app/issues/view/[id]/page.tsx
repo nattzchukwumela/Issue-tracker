@@ -2,6 +2,8 @@ import Navbar from "@/app/components/Navbar";
 import prisma from "@/prisma/client";
 import React from "react";
 import DOMPurify from "isomorphic-dompurify";
+import { marked } from "marked";
+import Link from "next/link";
 
 import {
   Box,
@@ -18,22 +20,19 @@ import {
   ScrollArea,
 } from "@radix-ui/themes";
 import { ArrowLeftIcon, CalendarIcon, ClockIcon, TagIcon } from "lucide-react";
-import Link from "next/link";
-import { marked } from "marked";
 
-type Props = {
-  params: {
-    id: string;
-  };
-};
+// Updated Props type to match Next.js 15's PageProps requirements
 
-const ViewNote = async ({ params }: Props) => {
-  const id: number = Number(params.id);
+const ViewNote = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const issueId = (await params).id;
   const issue = await prisma.issue.findUnique({
     where: {
-      id: id,
+      id: Number(issueId),
     },
   });
+
+  const rawHtml = issue?.description ? await marked(issue.description) : "";
+  const safeHtml = DOMPurify.sanitize(rawHtml);
 
   function html() {
     if (!issue || !issue.description) {
@@ -165,11 +164,7 @@ const ViewNote = async ({ params }: Props) => {
             >
               <Box py="2">
                 {issue.description ? (
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: DOMPurify.sanitize(marked(issue.description)),
-                    }}
-                  />
+                  <div dangerouslySetInnerHTML={{ __html: safeHtml }} />
                 ) : (
                   <Text
                     as="p"
@@ -185,40 +180,9 @@ const ViewNote = async ({ params }: Props) => {
           </Flex>
         </Card>
 
-        {/* Metadata section */}
-        <Grid columns="2" gap="4">
-          {/* Category/Tags section */}
-          <Card size="2">
-            <Flex gap="2" align="center" mb="2">
-              <TagIcon size={16} />
-              <Heading size="3">Category</Heading>
-            </Flex>
-            <Text>{issue.category || "Uncategorized"}</Text>
-          </Card>
-
-          {/* Priority section */}
-          <Card size="2">
-            <Flex gap="2" align="center" mb="2">
-              <Heading size="3">Priority</Heading>
-            </Flex>
-            <Badge
-              color={
-                issue.priority === "HIGH"
-                  ? "crimson"
-                  : issue.priority === "MEDIUM"
-                    ? "amber"
-                    : "blue"
-              }
-              size="2"
-            >
-              {issue.priority || "Not set"}
-            </Badge>
-          </Card>
-        </Grid>
-
         {/* Actions footer */}
         <Flex gap="3" mt="4" justify="end">
-          <Link href={`/issues/edit/${id}`} passHref>
+          <Link href={`/issues/edit/${issueId}`} passHref>
             <Button variant="soft" color="blue">
               Edit Issue
             </Button>
