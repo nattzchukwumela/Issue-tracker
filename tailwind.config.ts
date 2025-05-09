@@ -1,12 +1,11 @@
-import type { Config } from "tailwindcss";
-
-export default {
+module.exports = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx}", // App router files
-    "./components/**/*.{js,ts,jsx,tsx}", // Shared components
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {},
   },
   plugins: [],
-} satisfies Config;
+};
