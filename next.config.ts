@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   output: "standalone",
-  assetPrefix: process.env.NODE_ENV === "production" ? undefined : undefined,
+  // Add this to help with potential path issues
+  poweredByHeader: false,
 };
 
 export default nextConfig;
